@@ -24,6 +24,6 @@
 <footer><b>MI AL-MAGHFIROH</b><br>Website Resmi Madrasah<br><span class="muted">© 2026 MI AL-MAGHFIROH</span></footer>
 <script>
 // Setelah deploy Google Apps Script, tempel URL /exec di bawah ini.
-const SCRIPT_URL =const SCRIPT_URL ='https://script.google.com/macros/s/AKfycbyTmfDGOwXh7JlacnOQNIOpn4ljcYDMP2WwzrOR0RVUa2iDNSjpUfQx17ELZKtAil7c/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyTmfDGOwXh7JlacnOQNIOpn4ljcYDMP2WwzrOR0RVUa2iDNSjpUfQx17ELZKtAil7c/exec';
 document.getElementById('ppdbForm').addEventListener('submit',async e=>{e.preventDefault();const msg=document.getElementById('msg');if(!SCRIPT_URL){msg.textContent='Formulir belum terhubung ke database. Hubungi admin madrasah untuk menyelesaikan pemasangan PPDB online.';return;}msg.textContent='Mengirim...';const data=Object.fromEntries(new FormData(e.target));try{const r=await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});msg.textContent='Permintaan pendaftaran telah dikirim. Silakan konfirmasi kepada panitia madrasah.';e.target.reset();}catch(err){msg.textContent='Pengiriman gagal. Silakan hubungi panitia.';}});
 </script></body></html>
